@@ -1,0 +1,26 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 17.0.31903.59
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FocusClock.Desktop", "FocusClock.Desktop.csproj", "{E8C7C532-3D2E-4C5C-8C7C-532E4C5C8C7C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+		Debug|x86 = Debug|x86
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E8C7C532-3D2E-4C5C-8C7C-532E4C5C8C7C}.Debug|x64.ActiveCfg = Debug|x64
+		{E8C7C532-3D2E-4C5C-8C7C-532E4C5C8C7C}.Debug|x64.Build.0 = Debug|x64
+		{E8C7C532-3D2E-4C5C-8C7C-532E4C5C8C7C}.Release|x64.ActiveCfg = Release|x64
+		{E8C7C532-3D2E-4C5C-8C7C-532E4C5C8C7C}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5E8D3D8C-4F5D-4B7E-8D3D-8C4F5D4B7E8D}
+	EndGlobalSection
+EndGlobal

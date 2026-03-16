@@ -1,0 +1,167 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="using:FocusClock.Desktop.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+        x:Class="FocusClock.Desktop.MainWindow"
+        x:DataType="viewmodels:MainWindowViewModel"
+        Title="FocusClock - Cyberpunk Edition"
+        Width="800"
+        Height="600"
+        Background="#0a0a0a"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <!-- 粒子背景层 -->
+        <Canvas x:Name="ParticleBackground"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"/>
+
+        <!-- 主内容区域 -->
+        <Border Background="#00000080"
+                CornerRadius="10"
+                Margin="20">
+            <DockPanel>
+                <!-- 标题栏 -->
+                <Border DockPanel.Dock="Top"
+                        Background="#111111"
+                        Height="40">
+                    <TextBlock Text="FOCUS CLOCK"
+                               VerticalAlignment="Center"
+                               Margin="10,0"
+                               Foreground="#00ffff"
+                               FontWeight="Bold"
+                               FontSize="16"
+                               FontFamily="Consolas"/>
+                </Border>
+
+                <!-- 主时钟区域 -->
+                <Grid DockPanel.Dock="Top"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Height="350" Width="350">
+                    <!-- 背景圆环 -->
+                    <Ellipse Width="300" Height="300"
+                             Stroke="#222222"
+                             StrokeThickness="8">
+                    </Ellipse>
+
+                    <!-- 进度圆环 (绑定到ViewModel) -->
+                    <Path x:Name="ProgressRing"
+                          Data="M 150,10 A 140,140 0 0 1 151,10"
+                          Stroke="#00ffff"
+                          StrokeThickness="8"
+                          StrokeLineCap="Round"
+                          RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="-90"/>
+                        </Path.RenderTransform>
+                        <Path.Stroke>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Offset="0" Color="#00ffff"/>
+                                <GradientStop Offset="1" Color="#ff00ff"/>
+                            </LinearGradientBrush>
+                        </Path.Stroke>
+                    </Path>
+
+                    <!-- 中心时钟显示 (绑定到ViewModel) -->
+                    <TextBlock x:Name="TimeDisplay"
+                               Text="{Binding TimeDisplay}"
+                               FontFamily="Consolas"
+                               FontSize="48"
+                               FontWeight="Bold"
+                               Foreground="#00ffff"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#00ffff"
+                                              BlurRadius="10"
+                                              OffsetX="0"
+                                              OffsetY="0"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+
+                    <!-- 状态标签 (绑定到ViewModel) -->
+                    <TextBlock x:Name="StatusDisplay"
+                               Text="{Binding StatusDisplay}"
+                               FontFamily="Consolas"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Bottom"
+                               Margin="0,0,0,60"
+                               Foreground="#00ffff">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#00ffff"
+                                              BlurRadius="5"
+                                              OffsetX="0"
+                                              OffsetY="0"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+
+                    <!-- 周期显示 -->
+                    <TextBlock x:Name="CycleDisplay"
+                               Text="{Binding CycleDisplay}"
+                               FontFamily="Consolas"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Bottom"
+                               Margin="0,0,0,30"
+                               Foreground="#ffff00">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#ffff00"
+                                              BlurRadius="5"
+                                              OffsetX="0"
+                                              OffsetY="0"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </Grid>
+
+                <!-- 控制按钮 -->
+                <StackPanel DockPanel.Dock="Bottom"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Spacing="10"
+                            Margin="0,20">
+                    <Button Content="START"
+                            Command="{Binding StartCommand}"
+                            Classes="neon-button"
+                            Width="80" Height="35"/>
+                    <Button Content="PAUSE"
+                            Command="{Binding PauseCommand}"
+                            Classes="neon-button"
+                            Width="80" Height="35"/>
+                    <Button Content="RESET"
+                            Command="{Binding ResetCommand}"
+                            Classes="neon-button"
+                            Width="80" Height="35"/>
+                    <Button Content="MINI"
+                            Command="{Binding MiniModeCommand}"
+                            Classes="neon-button"
+                            Width="80" Height="35"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 扫描线效果 -->
+        <Rectangle x:Name="ScanLine"
+                   Fill="#00ffff33"
+                   Opacity="0.3"
+                   Height="30"
+                   VerticalAlignment="Top">
+            <Rectangle.OpacityMask>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Offset="0" Color="Transparent"/>
+                    <GradientStop Offset="0.2" Color="White"/>
+                    <GradientStop Offset="0.8" Color="White"/>
+                    <GradientStop Offset="1" Color="Transparent"/>
+                </LinearGradientBrush>
+            </Rectangle.OpacityMask>
+            <Rectangle.RenderTransform>
+                <TranslateTransform Y="0"/>
+            </Rectangle.RenderTransform>
+        </Rectangle>
+    </Grid>
+</Window>
